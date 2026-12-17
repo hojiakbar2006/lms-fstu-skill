@@ -1,4 +1,7 @@
 .env
 .chrome-profile/
 __pycache__/
+.env
+*.pem
+license_private.pem
 *.pyc

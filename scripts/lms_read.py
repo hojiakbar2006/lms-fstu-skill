@@ -18,6 +18,7 @@ from websockets.sync.client import connect
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lms_env import CDP_PORT
+from lms_license import require_license
 
 BASE = "https://lms.fstu.uz/mod/fsturead/view.php?id="
 
@@ -100,6 +101,7 @@ class CDP:
 
 def main() -> None:
     args = parse_args()
+    require_license()
 
     stop_at = None
     if args.stop_at:

@@ -28,6 +28,15 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 - Chrome profili: `LMS_PROFILE_DIR`, keyin `~/lms-auto/.chrome-profile` (mavjud bo'lsa), keyin `~/.lms-fstu/.chrome-profile`.
 - CDP port: `LMS_CDP_PORT`, standart 9222.
 
+## Obuna (litsenziya)
+- Skill obuna bilan ishlaydi. Kalit `.env` faylida `LMS_LICENSE_KEY=...` qatorida turadi.
+- Kalitni admin chiqaradi: `python tools/lms_license_admin.py issue --login <LMS_LOGIN> --days 30 --name "Ism"`.
+- `lms_open.py` va `lms_read.py` boshida kalitni tekshiradi. Logda:
+  - `OBUNA FAOL: <sana> gacha (...)` — ishlaydi.
+  - `OBUNA TUGAGAN` yoki `OBUNA KALITI YO'Q` / `XATO` — skript to'xtaydi. User ga admin bilan bog'lanishni va kalitni `.env` ga yozishni ayt.
+- Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Tekshiruv internetsiz bo'ladi.
+- Admin kaliti `tools/lms_license_admin.py` da. Maxfiy kalit `~/.lms-fstu/license_private.pem` faylida; uni hech kimga berma.
+
 ## Qadamlar
 1. CDP ochiqligini tekshir: `http://127.0.0.1:9222/json/version`.
    - Ochiq bo'lmasa: `python scripts/lms_open.py` ni BACKGROUND rejimida ishga tushir. Logda `LOGIN OK` yoki `LOGIN FAILED` chiqadi.
@@ -50,5 +59,7 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 - `scripts/lms_env.py` — `.env`, profil va port sozlamalarini topadi.
 - `scripts/lms_open.py` — Chrome oynasini ochadi va `.env` dagi login bilan kiradi.
 - `scripts/lms_read.py` — ochiq Chrome orqali hujjatlarni o'qib chiqadi.
+- `scripts/lms_license.py` — obuna kalitini tekshiradi.
+- `tools/lms_license_admin.py` — admin uchun: kalit yaratish va chiqarish.
 - `requirements.txt` — kerakli kutubxonalar.
 - `.env.example` — `.env` fayli uchun namuna.

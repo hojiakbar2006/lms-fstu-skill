@@ -35,9 +35,35 @@ Skill ochiq [Agent Skills](https://agentskills.io/home) standartida: `SKILL.md` 
    ```
    LMS_LOGIN=sizning_loginingiz
    LMS_PAROL=sizning_parolingiz
+   LMS_LICENSE_KEY=admin_bergan_kalit
    ```
 
    Boshqa joyni xohlasangiz, `LMS_ENV_FILE` muhit o'zgaruvchisini qo'ying.
+
+## Obuna (litsenziya kaliti)
+
+Skill obuna bilan ishlaydi. Kalitni admin chiqaradi (1 oy — 50 000 so'm).
+
+1. Admin sizga `LMS1.` bilan boshlanadigan kalit yuboradi.
+2. Kalitni `.env` faylidagi `LMS_LICENSE_KEY=` qatoriga yozasiz.
+3. Skill ishga tushganda kalitni tekshiradi:
+   - `OBUNA FAOL: 2027-01-16 gacha (30 kun qoldi)` — ishlaydi.
+   - `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` — ishlamaydi, admin bilan bog'lanasiz.
+
+Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Tekshiruv internetsiz bo'ladi.
+
+### Admin uchun
+
+```bash
+# 1. Kalit juftligini yaratish (bir marta). Maxfiy kalit ~/.lms-fstu/license_private.pem da turadi.
+python tools/lms_license_admin.py init
+
+# 2. Obunachi uchun kalit chiqarish (30 kun)
+python tools/lms_license_admin.py issue --login aziz_123 --days 30 --name "Aziz"
+```
+
+- `--login` — obunachining `LMS_LOGIN` qiymati (katta-kichik harf farqi yo'q).
+- `license_private.pem` faylini hech kimga bermang va gitga qo'shmang.
 
 ## Ishlatish
 

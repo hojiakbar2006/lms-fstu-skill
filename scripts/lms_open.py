@@ -17,6 +17,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lms_env import CDP_PORT, LOGIN_URL, get_credentials, profile_dir
+from lms_license import require_license
 
 
 def cdp_is_open(port: int) -> bool:
@@ -72,6 +73,7 @@ def launch_context(p, profile: Path):
 
 
 def main() -> None:
+    require_license()
     if cdp_is_open(CDP_PORT):
         print(f"CDP allaqachon ochiq: http://127.0.0.1:{CDP_PORT}. Yangi Chrome ochilmadi.")
         return
