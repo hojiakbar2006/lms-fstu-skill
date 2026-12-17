@@ -3,24 +3,28 @@
 Ishlatish:
     python lms_open.py
 
-Chrome oynasi ochiq turadi va 9222 portida CDP beradi.
+Chrome oynasi ochiq turadi va CDP portini (standart 9222) beradi.
 To'xtatish: Ctrl+C (yoki background vazifani to'xtatish).
 """
 from __future__ import annotations
 
 import sys
 import time
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lms_env import get_credentials
+from lms_env import CDP_PORT, LOGIN_URL, get_credentials, profile_dir
 
-BASE_URL = "https://lms.fstu.uz"
-LOGIN_URL = BASE_URL + "/login/index.php"
-PROFILE_DIR = Path.home() / "lms-auto" / ".chrome-profile"
-CDP_PORT = 9222
+
+def cdp_is_open(port: int) -> bool:
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/json/version", timeout=2):
+            return True
+    except Exception:
+        return False
 
 
 def is_login_page(page) -> bool:
@@ -53,20 +57,33 @@ def ensure_login(page, login: str, parol: str) -> None:
         print("LOGIN OK:", page.url, flush=True)
 
 
+def launch_context(p, profile: Path):
+    kwargs = dict(
+        user_data_dir=str(profile),
+        headless=False,
+        args=["--start-maximized", f"--remote-debugging-port={CDP_PORT}"],
+        no_viewport=True,
+    )
+    try:
+        return p.chromium.launch_persistent_context(channel="chrome", **kwargs)
+    except Exception as e:
+        print("Chrome ochilmadi, Chromium bilan urinamiz:", str(e)[:120], flush=True)
+        return p.chromium.launch_persistent_context(**kwargs)
+
+
 def main() -> None:
+    if cdp_is_open(CDP_PORT):
+        print(f"CDP allaqachon ochiq: http://127.0.0.1:{CDP_PORT}. Yangi Chrome ochilmadi.")
+        return
     login, parol = get_credentials()
+    profile = profile_dir()
+    profile.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
-        ctx = p.chromium.launch_persistent_context(
-            user_data_dir=str(PROFILE_DIR),
-            channel="chrome",
-            headless=False,
-            args=["--start-maximized", "--remote-debugging-port=9222"],
-            no_viewport=True,
-        )
+        ctx = launch_context(p, profile)
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
         page.goto(LOGIN_URL, wait_until="domcontentloaded", timeout=60000)
         ensure_login(page, login, parol)
-        print("CDP: http://127.0.0.1:9222", flush=True)
+        print(f"CDP: http://127.0.0.1:{CDP_PORT}", flush=True)
         print("Chrome ochiq turibdi. To'xtatish: Ctrl+C", flush=True)
         try:
             while True:
