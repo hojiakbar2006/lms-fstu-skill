@@ -72,12 +72,35 @@ def launch_context(p, profile: Path):
         return p.chromium.launch_persistent_context(**kwargs)
 
 
+def reuse_existing(p, login: str, parol: str) -> None:
+    """CDP allaqachon ochiq bo'lsa: o'sha Chrome ichida LMS sahifasini ochib, login qiladi."""
+    try:
+        browser = p.chromium.connect_over_cdp(f"http://127.0.0.1:{CDP_PORT}")
+    except Exception as e:
+        print(f"CDP {CDP_PORT} ochiq, lekin ulanib bo'lmadi: {str(e)[:160]}", flush=True)
+        print("9222 portini egallagan Chrome ni yopib, qayta urinib ko'ring.", flush=True)
+        return
+    ctx = browser.contexts[0] if browser.contexts else browser.new_context()
+    page = None
+    for pg in ctx.pages:
+        if "lms.fstu.uz" in (pg.url or ""):
+            page = pg
+            break
+    if page is None:
+        page = ctx.new_page()
+    page.goto(LOGIN_URL, wait_until="domcontentloaded", timeout=60000)
+    ensure_login(page, login, parol)
+    print(f"CDP: http://127.0.0.1:{CDP_PORT} (mavjud Chrome ishlatildi)", flush=True)
+
+
 def main() -> None:
     require_license()
-    if cdp_is_open(CDP_PORT):
-        print(f"CDP allaqachon ochiq: http://127.0.0.1:{CDP_PORT}. Yangi Chrome ochilmadi.")
-        return
     login, parol = get_credentials()
+    if cdp_is_open(CDP_PORT):
+        print(f"CDP allaqachon ochiq: http://127.0.0.1:{CDP_PORT}. Mavjud Chrome ichida davom etamiz.", flush=True)
+        with sync_playwright() as p:
+            reuse_existing(p, login, parol)
+        return
     profile = profile_dir()
     profile.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:

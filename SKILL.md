@@ -50,6 +50,7 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 ## Qadamlar
 1. CDP ochiqligini tekshir: `http://127.0.0.1:9222/json/version`.
    - Ochiq bo'lmasa: `python scripts/lms_open.py` ni BACKGROUND rejimida ishga tushir. Logda `LOGIN OK` yoki `LOGIN FAILED` chiqadi.
+   - CDP 9222 allaqachon ochiq bo'lsa, `lms_open.py` yangi Chrome ochmaydi: o'sha Chrome ichida LMS sahifasini ochib, login qiladi. Logda `LOGIN OK` chiqsa, tayyor.
    - Ochiq bo'lsa, qayta ochma.
 2. Hujjat ID larini userdan ol yoki LMS sahifasidan qara: `https://lms.fstu.uz/mod/fsturead/view.php?id=<ID>`.
    - Keyin: `python scripts/lms_read.py <ID> [<ID> ...]`
