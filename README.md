@@ -1,32 +1,58 @@
 # lms-fstu-skill
 
-LMS-FSTU (lms.fstu.uz) uchun Freebuff skill: Chrome oynasini ochish, `.env` dagi login va parol bilan kirish, qolib ketgan `fsturead` hujjatlarini o'qib chiqish.
+LMS-FSTU (lms.fstu.uz) uchun agent skill: Chrome oynasini ochish, `.env` dagi login va parol bilan kirish, `fsturead` hujjatlarini o'qib chiqish.
 
-## Papka tuzilishi
+Skill ochiq [Agent Skills](https://agentskills.io/home) standartida: `SKILL.md` fayli va yonida skriptlar. Shuning uchun uni Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlatish mumkin.
 
-- `SKILL.md` — skill ko'rsatmalari
-- `scripts/lms_env.py` — `.env` faylini o'qiydi
-- `scripts/lms_open.py` — Chrome oynasini ochadi, `.env` dagi login bilan kiradi, CDP 9222 beradi
-- `scripts/lms_read.py` — CDP orqali hujjatlarni o'qib chiqadi
-- `.env.example` — `.env` uchun namuna
+## O'rnatish
 
-## Sozlash
+1. Reponi agentning skill papkasiga klonlang yoki nusxalab `lms-fstu` deb nomlang:
 
-1. `.env.example` dan nusxa olib `C:\Users\hojia\lms-auto\.env` yarating.
-2. Ichiga `LMS_LOGIN` va `LMS_PAROL` qiymatlarini yozing.
-3. `.env` faylini hech qayerga yubormang va gitga qo'shmang.
+   - **Claude Code**: `~/.claude/skills/lms-fstu/`
+   - **Codex**: `~/.agents/skills/lms-fstu/`
+   - **Antigravity**: `~/.agents/skills/lms-fstu/` (yoki `~/.gemini/config/skills/lms-fstu/`)
+   - **Freebuff**: skill fayllarini ishchi papkaga nusxalang
+
+   ```bash
+   git clone https://github.com/hojiakbar2006/lms-fstu-skill.git ~/.claude/skills/lms-fstu
+   ```
+
+2. Kerakli kutubxonalarni o'rnating:
+
+   ```bash
+   pip install -r ~/.claude/skills/lms-fstu/requirements.txt
+   ```
+
+   Chrome o'rnatilmagan bo'lsa: `python -m playwright install chromium`
+
+3. `.env` faylini yarating:
+
+   - Windows: `%USERPROFILE%\.lms-fstu\.env`
+   - Linux/macOS: `~/.lms-fstu/.env`
+
+   Ichiga yozing:
+
+   ```
+   LMS_LOGIN=sizning_loginingiz
+   LMS_PAROL=sizning_parolingiz
+   ```
+
+   Boshqa joyni xohlasangiz, `LMS_ENV_FILE` muhit o'zgaruvchisini qo'ying.
 
 ## Ishlatish
 
 ```bash
 # 1. Chrome + login (background)
-C:\Users\hojia\lms-auto\.venv\Scripts\python.exe scripts\lms_open.py
+python scripts/lms_open.py
 
-# 2. Hujjatlarni o'qish
-C:\Users\hojia\lms-auto\.venv\Scripts\python.exe scripts\lms_read.py 16171 20432 18755
+# 2. Hujjatlarni o'qish (ID larni LMS sahifasidan oling)
+python scripts/lms_read.py 16171 20432 18755
 ```
 
-`lms_open.py` logida `LOGIN OK` chiqsa login muvaffaqiyatli. `lms_read.py` logida `DONE doc <id>` chiqsa hujjat tugagan.
+- `lms_open.py` logida `LOGIN OK` chiqsa, login muvaffaqiyatli.
+- `lms_read.py` logida `DONE doc <id>` chiqsa, hujjat tugagan.
+- CDP portini o'zgartirish: `LMS_CDP_PORT` yoki `--port`.
+- Chrome profili joyi: `LMS_PROFILE_DIR`, standart `~/.lms-fstu/.chrome-profile`.
 
 ## "Sanoq to'xtadi" xatosi haqida
 
@@ -34,5 +60,6 @@ Xabar reader ichida sahifa hali tayyor bo'lmaganda (PDF render bo'lmagan, tab ko
 
 ## Eslatma
 
-- Login va parol faqat kompyuterdagi `.env` faylida saqlanadi. Skill ichida parol yo'q.
+- Login va parol faqat sizning kompyuteringizdagi `.env` faylida saqlanadi. Skill ichida parol yo'q, `.env` gitga tushmaydi.
+- Hujjat ID lari har bir kursda boshqacha. Ularni LMS sahifasidan oling.
 - Skriptlar hozircha haqiqiy login bilan sinovdan o'tkazilmagan.
