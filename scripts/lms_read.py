@@ -1,4 +1,4 @@
-"""Ochiq Chrome oynasi (CDP 9222) orqali fsturead hujjatlarini o'qib chiqadi.
+"""Ochiq Chrome oynasi (CDP) orqali fsturead hujjatlarini o'qib chiqadi.
 
 Ishlatish:
     python lms_read.py 16171 20432 18755
@@ -12,10 +12,13 @@ import json
 import sys
 import time
 import urllib.request
+from pathlib import Path
 
 from websockets.sync.client import connect
 
-PORT = 9222
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lms_env import CDP_PORT
+
 BASE = "https://lms.fstu.uz/mod/fsturead/view.php?id="
 
 STATE_JS = r"""
@@ -51,7 +54,7 @@ def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="fsturead hujjatlarini o'qib chiqish")
     ap.add_argument("docs", nargs="+", type=int, help="fsturead hujjat ID lari")
     ap.add_argument("--stop-at", metavar="HH:MM", help="bugungi kunda shu vaqtda to'xtash")
-    ap.add_argument("--port", type=int, default=PORT)
+    ap.add_argument("--port", type=int, default=CDP_PORT, help="CDP port (standart 9222)")
     return ap.parse_args()
 
 
