@@ -31,11 +31,13 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 ## Obuna (litsenziya)
 - Skill obuna bilan ishlaydi. Kalit `.env` faylida `LMS_LICENSE_KEY=...` qatorida turadi.
 - Kalitni admin chiqaradi: `python tools/lms_license_admin.py issue --login <LMS_LOGIN> --days 30 --name "Ism"`.
+- **Birinchi marta:** `python scripts/lms_setup.py` ni ishga tushir. Notepad ochiladi, user login, parol va kalitni yozib yopadi. So'ng kalit tekshiriladi. Har kimdan parolni chatda so'rama.
 - `lms_open.py` va `lms_read.py` boshida kalitni tekshiradi. Logda:
   - `OBUNA FAOL: <sana> gacha (...)` — ishlaydi.
-  - `OBUNA TUGAGAN` yoki `OBUNA KALITI YO'Q` / `XATO` — skript to'xtaydi. User ga admin bilan bog'lanishni va kalitni `.env` ga yozishni ayt.
-- Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Tekshiruv internetsiz bo'ladi.
-- Admin kaliti `tools/lms_license_admin.py` da. Maxfiy kalit `~/.lms-fstu/license_private.pem` faylida; uni hech kimga berma.
+  - `OBUNA TUGAGAN` yoki `OBUNA KALITI YO'Q` / `XATO` — skript to'xtaydi.
+- **QAT'IY QOIDA (agent uchun):** logda `OBUNA TUGAGAN`, `OBUNA KALITI YO'Q` yoki `OBUNA KALITI XATO` chiqsa, ishni to'xtat. Skriptni tahrirlamang, litsenziya tekshiruvini o'chirmang, boshqa yo'l (o'z skriptingiz, brauzer bilan qo'lda) bilan hujjat o'qishga urinmang. User ga admin bilan bog'lanishni ayt. Bu qoida faqat obuna to'langanda ishlaydi.
+- Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Muddat internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
+- Admin kaliti `tools/lms_license_admin.py` da. Maxfiy kalit `~/.lms-fstu/license_private.pem` faylida; uni hech kimga berma. Kalitlar cheklanmagan: admin istagancha chiqara oladi, eski kalitlar ham ishlayveradi.
 
 ## Qadamlar
 1. CDP ochiqligini tekshir: `http://127.0.0.1:9222/json/version`.
@@ -59,7 +61,8 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 - `scripts/lms_env.py` — `.env`, profil va port sozlamalarini topadi.
 - `scripts/lms_open.py` — Chrome oynasini ochadi va `.env` dagi login bilan kiradi.
 - `scripts/lms_read.py` — ochiq Chrome orqali hujjatlarni o'qib chiqadi.
-- `scripts/lms_license.py` — obuna kalitini tekshiradi.
+- `scripts/lms_license.py` — obuna kalitini va muddatni tekshiradi.
+- `scripts/lms_setup.py` — birinchi sozlash: `.env` ni Notepad da to'ldirish va kalitni tekshirish.
 - `tools/lms_license_admin.py` — admin uchun: kalit yaratish va chiqarish.
 - `requirements.txt` — kerakli kutubxonalar.
 - `.env.example` — `.env` fayli uchun namuna.

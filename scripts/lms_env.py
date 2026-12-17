@@ -41,7 +41,7 @@ def load_env(path: str | Path | None = None) -> dict[str, str]:
     p = Path(path) if path else env_file()
     data: dict[str, str] = {}
     if p.exists():
-        for raw in p.read_text(encoding="utf-8").splitlines():
+        for raw in p.read_text(encoding="utf-8-sig").splitlines():
             line = raw.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
@@ -59,5 +59,5 @@ def get_credentials(path: str | Path | None = None) -> tuple[str, str]:
     parol = data.get("LMS_PAROL", "").strip()
     if not login or not parol:
         p = Path(path) if path else env_file()
-        raise SystemExit(f"LMS_LOGIN yoki LMS_PAROL topilmadi. {p} fayliga yozing.")
+        raise SystemExit(f"LMS_LOGIN yoki LMS_PAROL topilmadi. {p} fayliga yozing yoki `python scripts/lms_setup.py` ni ishga tushiring.")
     return login, parol

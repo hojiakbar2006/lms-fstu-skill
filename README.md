@@ -25,18 +25,13 @@ Skill ochiq [Agent Skills](https://agentskills.io/home) standartida: `SKILL.md` 
 
    Chrome o'rnatilmagan bo'lsa: `python -m playwright install chromium`
 
-3. `.env` faylini yarating:
+3. Birinchi sozlash: admin bergan obuna kaliti bilan:
 
-   - Windows: `%USERPROFILE%\.lms-fstu\.env`
-   - Linux/macOS: `~/.lms-fstu/.env`
-
-   Ichiga yozing:
-
+   ```bash
+   python scripts/lms_setup.py
    ```
-   LMS_LOGIN=sizning_loginingiz
-   LMS_PAROL=sizning_parolingiz
-   LMS_LICENSE_KEY=admin_bergan_kalit
-   ```
+
+   Notepad ochiladi. `LMS_LOGIN`, `LMS_PAROL` va `LMS_LICENSE_KEY` ni yozib, saqlab yoping. Skript kalitni tekshiradi va `OBUNA FAOL` desa, tayyor. `.env` fayli `C:\Users\<siz>\.lms-fstu\.env` (Linux/macOS: `~/.lms-fstu/.env`) da turadi.
 
    Boshqa joyni xohlasangiz, `LMS_ENV_FILE` muhit o'zgaruvchisini qo'ying.
 
@@ -44,13 +39,15 @@ Skill ochiq [Agent Skills](https://agentskills.io/home) standartida: `SKILL.md` 
 
 Skill obuna bilan ishlaydi. Kalitni admin chiqaradi (1 oy — 50 000 so'm).
 
-1. Admin sizga `LMS1.` bilan boshlanadigan kalit yuboradi.
-2. Kalitni `.env` faylidagi `LMS_LICENSE_KEY=` qatoriga yozasiz.
+1. Admin sizga `LMS1.` bilan boshlanadigan kalit yuboradi (foydalanish videosi va repo manzili bilan).
+2. `python scripts/lms_setup.py` ni ishga tushirib, kalitni Notepad orqali kiritasiz.
 3. Skill ishga tushganda kalitni tekshiradi:
    - `OBUNA FAOL: 2027-01-16 gacha (30 kun qoldi)` — ishlaydi.
    - `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` — ishlamaydi, admin bilan bog'lanasiz.
 
-Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Tekshiruv internetsiz bo'ladi.
+Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Muddat internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
+
+Skill logda `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` chiqsa, agent ishni to'xtatadi va sizga admin bilan bog'lanishni aytadi. Skriptni tahrirlamang — bu qoida SKILL.md da yozilgan.
 
 ### Admin uchun
 
@@ -63,6 +60,8 @@ python tools/lms_license_admin.py issue --login aziz_123 --days 30 --name "Aziz"
 ```
 
 - `--login` — obunachining `LMS_LOGIN` qiymati (katta-kichik harf farqi yo'q).
+- Kalitlar soni cheklanmagan: har to'lovda `issue` ni yana ishlatasiz. Eski kalitlar yangi kalit chiqarilganda ham ishlayveradi.
+- Kalit formati eski versiyadagidek qoldi, shuning uchun yangi kalitlar eski repodagi skillda ham ishlaydi.
 - `license_private.pem` faylini hech kimga bermang va gitga qo'shmang.
 
 ## Ishlatish
