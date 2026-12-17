@@ -119,7 +119,8 @@ def check_license(key: str, login: str) -> tuple[bool, str, dict]:
     name = str(payload.get("n", "")).strip()
     days_left = (exp - today).days
     extra = f", {name}" if name else ""
-    return True, f"OBUNA FAOL: {exp_s} gacha ({days_left} kun qoldi){extra}", payload
+    who = f" [login: {login}]" if login else ""
+    return True, f"OBUNA FAOL: {exp_s} gacha ({days_left} kun qoldi){extra}{who}", payload
 
 
 def require_license() -> dict:

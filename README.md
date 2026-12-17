@@ -45,7 +45,7 @@ Skill obuna bilan ishlaydi. Kalitni admin chiqaradi (1 oy — 50 000 so'm).
    - `OBUNA FAOL: 2027-01-16 gacha (30 kun qoldi)` — ishlaydi.
    - `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` — ishlamaydi, admin bilan bog'lanasiz.
 
-Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Muddat internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
+Kalit `LMS_LOGIN` ga bog'langan va muddati bor. **Bitta kalit faqat bitta login uchun** — boshqa login yozilsa, skript ishlamaydi. Kalit va login har ishga tushganda qayta tekshiriladi. Muddat internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
 
 Skill logda `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` chiqsa, agent ishni to'xtatadi va sizga admin bilan bog'lanishni aytadi. Skriptni tahrirlamang — bu qoida SKILL.md da yozilgan.
 

@@ -36,7 +36,9 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
   - `OBUNA FAOL: <sana> gacha (...)` — ishlaydi.
   - `OBUNA TUGAGAN` yoki `OBUNA KALITI YO'Q` / `XATO` — skript to'xtaydi.
 - **QAT'IY QOIDA (agent uchun):** logda `OBUNA TUGAGAN`, `OBUNA KALITI YO'Q` yoki `OBUNA KALITI XATO` chiqsa, ishni to'xtat. Skriptni tahrirlamang, litsenziya tekshiruvini o'chirmang, boshqa yo'l (o'z skriptingiz, brauzer bilan qo'lda) bilan hujjat o'qishga urinmang. User ga admin bilan bog'lanishni ayt. Bu qoida faqat obuna to'langanda ishlaydi.
-- Kalit `LMS_LOGIN` ga bog'langan va muddati bor. Muddat internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
+- **Bitta obuna kaliti faqat bitta `LMS_LOGIN` ga ishlaydi.** Kalit boshqa login bilan yozilsa, skript `OBUNA KALITI boshqa LMS_LOGIN ga berilgan` deb to'xtaydi. User boshqa login bilan ishlatmoqchi bo'lsa, admin yangi kalit chiqaradi.
+- Kalit va login **har ishga tushganda qayta tekshiriladi** (lms_open.py va lms_read.py ning har chaqiruvida). Natija saqlanmaydi. Shuning uchun user `.env` dagi login yoki kalitni o'zgartirsa, keyingi ishga tushirishdayoq tekshiruv yana ishlaydi va xato bo'lsa to'xtaydi.
+- Kalit muddati internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
 - Admin kaliti `tools/lms_license_admin.py` da. Maxfiy kalit `~/.lms-fstu/license_private.pem` faylida; uni hech kimga berma. Kalitlar cheklanmagan: admin istagancha chiqara oladi, eski kalitlar ham ishlayveradi.
 
 ## Qadamlar
