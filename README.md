@@ -77,6 +77,7 @@ python tools/lms_license_admin.py issue --login aziz_123 --days 30 --name "Aziz"
 
 - `--login` — obunachining `LMS_LOGIN` qiymati (katta-kichik harf farqi yo'q).
 - Kalitlar soni cheklanmagan: har to'lovda `issue` ni yana ishlatasiz. Eski kalitlar yangi kalit chiqarilganda ham ishlayveradi.
+- Har kalitda tasodifiy `id` bor, shuning uchun bir kunda chiqarilgan kalitlar ham bir xil bo'lmaydi. `id` eski skillga xalaqit bermaydi.
 - Kalit formati eski versiyadagidek qoldi, shuning uchun yangi kalitlar eski repodagi skillda ham ishlaydi.
 - `license_private.pem` faylini hech kimga bermang va gitga qo'shmang.
 

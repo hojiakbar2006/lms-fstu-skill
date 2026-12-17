@@ -14,6 +14,7 @@ import base64
 import datetime
 import json
 import os
+import secrets
 from pathlib import Path
 
 from cryptography.hazmat.primitives import serialization
@@ -75,7 +76,12 @@ def cmd_issue(args) -> None:
     if args.days < 1:
         raise SystemExit("--days 1 yoki undan katta bo'lsin.")
     exp = (datetime.date.today() + datetime.timedelta(days=args.days)).isoformat()
-    payload: dict[str, str] = {"u": args.login.strip().lower(), "exp": exp}
+    payload: dict[str, str] = {
+        "u": args.login.strip().lower(),
+        "exp": exp,
+        # Tasodifiy ID: har token unikal bo'lsin (eski skill bu maydonni o'qimaydi).
+        "id": secrets.token_hex(3),
+    }
     if args.name:
         payload["n"] = args.name.strip()
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -85,6 +91,7 @@ def cmd_issue(args) -> None:
     print("Muddat (shu kun ham kiradi):", exp)
     if payload.get("n"):
         print("Egasi:", payload["n"])
+    print("Token ID:", payload["id"])
     print()
     print("KALIT (obunachiga yuboring, .env ga LMS_LICENSE_KEY=... qilib yozilsin):")
     print(key)
