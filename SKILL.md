@@ -18,6 +18,12 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 - Brauzer: Chrome. Chrome bo'lmasa, `python -m playwright install chromium` qiling.
 - Skriptlar `scripts/` papkasida. Ularni shu papkadan yoki to'liq yo'l bilan ishga tushirish mumkin.
 
+## O'rnatish (bitta buyruq)
+- Windows: skill papkasida `install.bat` ni ishga tushir (ikki marta bosish yoki `cmd /c install.bat`). U Python, kutubxonalar, Chrome/Chromium va `.env` sozlamasini o'zi bajaradi.
+- Linux/macOS: `bash install.sh`.
+- `install.bat` Notepad ochadi, shuning uchun uni user o'zi ishga tushirgani yaxshi. Agent faqat xato chiqsa yordam beradi.
+- O'rnatishdan keyin faqat ishlatish qoladi: `lms_open.py` va `lms_read.py`.
+
 ## Login va parol
 - Login va parol `.env` faylida turadi. Fayl shu tartibda qidiriladi:
   1. `LMS_ENV_FILE` muhit o'zgaruvchisi
@@ -66,5 +72,6 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 - `scripts/lms_license.py` — obuna kalitini va muddatni tekshiradi.
 - `scripts/lms_setup.py` — birinchi sozlash: `.env` ni Notepad da to'ldirish va kalitni tekshirish.
 - `tools/lms_license_admin.py` — admin uchun: kalit yaratish va chiqarish.
+- `install.bat` / `install.sh` — bitta buyruq bilan o'rnatish (Python, kutubxonalar, Chromium, `.env` sozlash).
 - `requirements.txt` — kerakli kutubxonalar.
 - `.env.example` — `.env` fayli uchun namuna.

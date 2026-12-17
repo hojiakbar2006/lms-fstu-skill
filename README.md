@@ -4,7 +4,23 @@ LMS-FSTU (lms.fstu.uz) uchun agent skill: Chrome oynasini ochish, `.env` dagi lo
 
 Skill ochiq [Agent Skills](https://agentskills.io/home) standartida: `SKILL.md` fayli va yonida skriptlar. Shuning uchun uni Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlatish mumkin.
 
-## O'rnatish
+## O'rnatish (bitta buyruq bilan)
+
+1. Reponi klonlang (pastda).
+2. Skill papkasida o'rnatishni ishga tushiring:
+   - **Windows:** `install.bat` ni ikki marta bosing (yoki terminalda `install.bat`).
+   - **Linux/macOS:** `bash install.sh`.
+
+   Skript Python yo'q bo'lsa o'rnatadi, kutubxonalarni o'rnatadi, Chrome bo'lmasa Chromium o'rnatadi va Notepad ochib login/parol/kalitni so'raydi. Oxirida `TAYYOR` chiqsa, hammasi tayyor.
+
+3. Ishga tushirish:
+
+   ```bash
+   python scripts/lms_open.py
+   python scripts/lms_read.py 16171 20432
+   ```
+
+### Qo'lda o'rnatish (agar skript ishlamasa)
 
 1. Reponi agentning skill papkasiga klonlang yoki nusxalab `lms-fstu` deb nomlang:
 
