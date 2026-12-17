@@ -1,0 +1,4 @@
+.env
+.chrome-profile/
+__pycache__/
+*.pyc
