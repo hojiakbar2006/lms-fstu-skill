@@ -86,7 +86,10 @@ def cmd_issue(args) -> None:
         payload["n"] = args.name.strip()
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     sig = priv.sign(raw)
-    key = f"LMS1.{b64e(raw)}.{b64e(sig)}"
+    if args.legacy:
+        key = f"LMS1.{b64e(raw)}.{b64e(sig)}"
+    else:
+        key = f"LMS2.{raw.hex()}.{sig.hex()}"
     print("Login:", payload["u"])
     print("Muddat (shu kun ham kiradi):", exp)
     if payload.get("n"):
@@ -106,6 +109,7 @@ def main() -> None:
     iss.add_argument("--login", required=True, help="obunachining LMS_LOGIN qiymati")
     iss.add_argument("--days", type=int, default=30, help="kun soni (standart 30)")
     iss.add_argument("--name", help="obunachi ismi (ixtiyoriy)")
+    iss.add_argument("--legacy", action="store_true", help="eski LMS1 (base64url) formatida chiqarish")
     args = ap.parse_args()
     {"init": cmd_init, "show": cmd_show, "issue": cmd_issue}[args.cmd](args)
 

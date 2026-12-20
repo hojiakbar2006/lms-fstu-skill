@@ -21,7 +21,7 @@ TEMPLATE = """# LMS-FSTU sozlamalari. Bu faylni hech kimga bermang, gitga qo'shm
 LMS_LOGIN=
 LMS_PAROL=
 
-# Admin bergan obuna kaliti (LMS1. bilan boshlanadi):
+# Admin bergan obuna kaliti (LMS2. bilan boshlanadi):
 LMS_LICENSE_KEY=
 """
 

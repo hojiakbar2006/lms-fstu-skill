@@ -55,7 +55,7 @@ Skill ochiq [Agent Skills](https://agentskills.io/home) standartida: `SKILL.md` 
 
 Skill obuna bilan ishlaydi. Kalitni admin chiqaradi (1 oy — 50 000 so'm).
 
-1. Admin sizga `LMS1.` bilan boshlanadigan kalit yuboradi (foydalanish videosi va repo manzili bilan).
+1. Admin sizga `LMS2.` bilan boshlanadigan kalit yuboradi (foydalanish videosi va repo manzili bilan).
 2. `python scripts/lms_setup.py` ni ishga tushirib, kalitni Notepad orqali kiritasiz.
 3. Skill ishga tushganda kalitni tekshiradi:
    - `OBUNA FAOL: 2027-01-16 gacha (30 kun qoldi)` — ishlaydi.
@@ -77,8 +77,9 @@ python tools/lms_license_admin.py issue --login aziz_123 --days 30 --name "Aziz"
 
 - `--login` — obunachining `LMS_LOGIN` qiymati (katta-kichik harf farqi yo'q).
 - Kalitlar soni cheklanmagan: har to'lovda `issue` ni yana ishlatasiz. Eski kalitlar yangi kalit chiqarilganda ham ishlayveradi.
-- Har kalitda tasodifiy `id` bor, shuning uchun bir kunda chiqarilgan kalitlar ham bir xil bo'lmaydi. `id` eski skillga xalaqit bermaydi.
-- Kalit formati eski versiyadagidek qoldi, shuning uchun yangi kalitlar eski repodagi skillda ham ishlaydi.
+- Har kalitda tasodifiy `id` bor, shuning uchun bir kunda chiqarilgan kalitlar ham bir xil bo'lmaydi.
+- Yangi kalitlar `LMS2.` bilan boshlanadi va hex ko'rinishida chiqadi (oddiy AI o'qib tushuna olmaydi). Skill eski `LMS1.` kalitlarni ham qabul qiladi.
+- Eski skill versiyasi faqat `LMS1.` ni o'qiydi. Shu versiya kerak bo'lsa: `--legacy` qo'shing.
 - `license_private.pem` faylini hech kimga bermang va gitga qo'shmang.
 
 ## Ishlatish

@@ -18,7 +18,8 @@ from lms_env import data_dir, load_env
 
 # Admin kaliti ochiq qismi. Maxfiy kalit faqat admin kompyuterida turadi.
 PUBLIC_KEY_B64 = "gcvVyTdCV4vCFSpGAgAh-7GWZuU1gq9V3eM7N9Zj9iE"
-KEY_PREFIX = "LMS1"
+KEY_PREFIX = "LMS1"  # eski format: base64url
+HEX_PREFIX = "LMS2"  # yangi format: hex
 
 # Vaqtni olish uchun HTTPS manzillar (javob sarlavhasidagi Date).
 NET_TIME_URLS = ("https://lms.fstu.uz/", "https://api.github.com/")
@@ -89,12 +90,16 @@ def check_license(key: str, login: str) -> tuple[bool, str, dict]:
     if not key:
         return False, "OBUNA KALITI YO'Q: .env fayliga LMS_LICENSE_KEY=... yozing yoki admin bilan bog'laning. (Birinchi marta: python scripts/lms_setup.py)", {}
     parts = key.split(".")
-    if len(parts) != 3 or parts[0] != KEY_PREFIX:
+    if len(parts) != 3 or parts[0] not in (KEY_PREFIX, HEX_PREFIX):
         return False, "OBUNA KALITI XATO: format noto'g'ri. Admin bilan bog'laning.", {}
 
     try:
-        raw = _b64d(parts[1])
-        sig = _b64d(parts[2])
+        if parts[0] == HEX_PREFIX:
+            raw = bytes.fromhex(parts[1])
+            sig = bytes.fromhex(parts[2])
+        else:
+            raw = _b64d(parts[1])
+            sig = _b64d(parts[2])
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
         pub = Ed25519PublicKey.from_public_bytes(_b64d(PUBLIC_KEY_B64))

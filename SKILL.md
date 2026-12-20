@@ -36,7 +36,7 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 
 ## Obuna (litsenziya)
 - Skill obuna bilan ishlaydi. Kalit `.env` faylida `LMS_LICENSE_KEY=...` qatorida turadi.
-- Kalitni admin chiqaradi: `python tools/lms_license_admin.py issue --login <LMS_LOGIN> --days 30 --name "Ism"`.
+- Kalitni admin chiqaradi: `python tools/lms_license_admin.py issue --login <LMS_LOGIN> --days 30 --name "Ism"`. Kalit `LMS2.` (hex) yoki eski `LMS1.` formatida bo'ladi; skill ikkalasini ham tekshiradi.
 - **Birinchi marta:** `python scripts/lms_setup.py` ni ishga tushir. Notepad ochiladi, user login, parol va kalitni yozib yopadi. So'ng kalit tekshiriladi. Har kimdan parolni chatda so'rama.
 - `lms_open.py` va `lms_read.py` boshida kalitni tekshiradi. Logda:
   - `OBUNA FAOL: <sana> gacha (...)` — ishlaydi.
