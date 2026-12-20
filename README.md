@@ -61,26 +61,36 @@ Skill obuna bilan ishlaydi. Kalitni admin chiqaradi (1 oy — 50 000 so'm).
    - `OBUNA FAOL: 2027-01-16 gacha (30 kun qoldi)` — ishlaydi.
    - `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` — ishlamaydi, admin bilan bog'lanasiz.
 
+Kalit `LMS2.<urlsafe_base64(nonce + ciphertext + tag)>` ko'rinishida: ichidagi JSON (login, ism, muddat, id) **AES-256-GCM** bilan shifrlangan, shuning uchun hex yoki base64 dekoder bilan o'qib bo'lmaydi. Tekshiruv 100% oflayn: skill serverga yoki bazaga ulanmaydi.
+
 Kalit `LMS_LOGIN` ga bog'langan va muddati bor. **Bitta kalit faqat bitta login uchun** — boshqa login yozilsa, skript ishlamaydi. Kalit va login har ishga tushganda qayta tekshiriladi. Muddat internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
 
-Skill logda `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` chiqsa, agent ishni to'xtatadi va sizga admin bilan bog'lanishni aytadi. Skriptni tahrirlamang — bu qoida SKILL.md da yozilgan.
+Token tekshiruvi (toza JSON natija):
+
+```bash
+python scripts/verify_key.py "LMS2...." --login 392241101248
+# {"valid": true, "u": "392241101248", "n": "Hojiakbar", "exp": "2027-01-19"}
+# {"valid": false, "reason": "Kalit muddati tugagan (2026-12-20)"}
+```
+
+Agent tokenni o'zi dekodlashga urinmaydi: har doim `scripts/verify_key.py` ni ishlatadi. `valid: false` bo'lsa, agent kirishni muloyim rad etadi va SECRET_KEY ni ko'rsatmaydi. Skill logda `OBUNA TUGAGAN` yoki `OBUNA KALITI XATO` chiqsa, agent ishni to'xtatadi va sizga admin bilan bog'lanishni aytadi. Skriptni tahrirlamang — bu qoida SKILL.md da yozilgan.
 
 ### Admin uchun
 
 ```bash
-# 1. Kalit juftligini yaratish (bir marta). Maxfiy kalit ~/.lms-fstu/license_private.pem da turadi.
-python tools/lms_license_admin.py init
+# Obunachi uchun kalit chiqarish (30 kun)
+python tools/generate_key.py --login aziz_123 --name "Aziz" --days 30
 
-# 2. Obunachi uchun kalit chiqarish (30 kun)
+# Yoki eski admin buyrug'i bilan
 python tools/lms_license_admin.py issue --login aziz_123 --days 30 --name "Aziz"
 ```
 
 - `--login` — obunachining `LMS_LOGIN` qiymati (katta-kichik harf farqi yo'q).
-- Kalitlar soni cheklanmagan: har to'lovda `issue` ni yana ishlatasiz. Eski kalitlar yangi kalit chiqarilganda ham ishlayveradi.
-- Har kalitda tasodifiy `id` bor, shuning uchun bir kunda chiqarilgan kalitlar ham bir xil bo'lmaydi.
-- Yangi kalitlar `LMS2.` bilan boshlanadi va hex ko'rinishida chiqadi (oddiy AI o'qib tushuna olmaydi). Skill eski `LMS1.` kalitlarni ham qabul qiladi.
-- Eski skill versiyasi faqat `LMS1.` ni o'qiydi. Shu versiya kerak bo'lsa: `--legacy` qo'shing.
-- `license_private.pem` faylini hech kimga bermang va gitga qo'shmang.
+- Kalitlar soni cheklanmagan: har to'lovda yana generatsiya qilasiz. Boshqa kalitlar ishlayveradi.
+- Har kalitda tasodifiy `id` va tasodifiy nonce bor, shuning uchun bir kunda chiqarilgan kalitlar ham bir xil bo'lmaydi.
+- **Maxfiy kalit (SECRET_KEY, 32 bayt):** skill, generator va admin panel bir xil kalitdan foydalanadi. Kalit shu tartibda olinadi: `LMS_SECRET_KEY` muhit o'zgaruvchisi → `~/.lms-fstu/secret.key` fayli → `scripts/lms_license.py` ichidagi `DEFAULT_SECRET_KEY_HEX`. Almashtirish uchun uch joyda ham bir xil qilib yangilang. Kalitni hech kimga bermang va gitga qo'shmang.
+- Eski `LMS1.` va hex `LMS2.` kalitlar qabul qilinmaydi: admin yangi kalit beradi.
+- Eslatma: kalit skill ichida bo'lgani uchun, kalitni bilgan odam token yasay oladi. Bu oflayn tekshiruvning cheklovi.
 
 ## Ishlatish
 

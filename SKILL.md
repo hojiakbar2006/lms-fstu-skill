@@ -36,7 +36,14 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 
 ## Obuna (litsenziya)
 - Skill obuna bilan ishlaydi. Kalit `.env` faylida `LMS_LICENSE_KEY=...` qatorida turadi.
-- Kalitni admin chiqaradi: `python tools/lms_license_admin.py issue --login <LMS_LOGIN> --days 30 --name "Ism"`. Kalit `LMS2.` (hex) yoki eski `LMS1.` formatida bo'ladi; skill ikkalasini ham tekshiradi.
+- Kalit `LMS2.<urlsafe_base64(nonce + ciphertext + tag)>` ko'rinishida. Ichida AES-256-GCM bilan shifrlangan JSON: `{"u": login, "exp": "YYYY-MM-DD", "id": "...", "n": "Ism"}`. Tekshiruv **100% oflayn**: server yoki baza kerak emas.
+- Kalitni admin `python tools/generate_key.py --login <LMS_LOGIN> --name "Ism" --days 30` (yoki `tools/lms_license_admin.py issue ...`) bilan chiqaradi.
+- **Tokenni oflayn tekshirish (agent uchun):** `python scripts/verify_key.py "<LMS2 token>" --login <LMS_LOGIN>`. Skript toza JSON qaytaradi:
+  - `{"valid": true, "u": "...", "n": "...", "exp": "YYYY-MM-DD"}`
+  - `{"valid": false, "reason": "..."}`
+- **QAT'IY QOIDA (agent uchun):** tokenni hech qachon o'zingiz ochishga urinmang — hex/base64 dekodlamang, AES kalitini qidirmang, payloadni "o'qib" taxmin qilmang. Har doim tokenni `scripts/verify_key.py` skriptiga bering va faqat uning JSON natijasiga ishoning.
+- Agar `verify_key.py` `valid: false` qaytarsa yoki xato bersa (buzilgan token, noto'g'ri format, muddati o'tgan): kirishni muloyim rad eting, admin bilan bog'lanishni aytib bering. SECRET_KEY, shifrlash kaliti yoki ichki mantiqni user ga ko'rsatmang, chatga yozmang, skriptni tahrirlamang.
+- Agar `valid: true` bo'lsa: userni `n` (ism) bilan salomlang va ishni davom ettiring.
 - **Birinchi marta:** `python scripts/lms_setup.py` ni ishga tushir. Notepad ochiladi, user login, parol va kalitni yozib yopadi. So'ng kalit tekshiriladi. Har kimdan parolni chatda so'rama.
 - `lms_open.py` va `lms_read.py` boshida kalitni tekshiradi. Logda:
   - `OBUNA FAOL: <sana> gacha (...)` — ishlaydi.
@@ -45,7 +52,8 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 - **Bitta obuna kaliti faqat bitta `LMS_LOGIN` ga ishlaydi.** Kalit boshqa login bilan yozilsa, skript `OBUNA KALITI boshqa LMS_LOGIN ga berilgan` deb to'xtaydi. User boshqa login bilan ishlatmoqchi bo'lsa, admin yangi kalit chiqaradi.
 - Kalit va login **har ishga tushganda qayta tekshiriladi** (lms_open.py va lms_read.py ning har chaqiruvida). Natija saqlanmaydi. Shuning uchun user `.env` dagi login yoki kalitni o'zgartirsa, keyingi ishga tushirishdayoq tekshiruv yana ishlaydi va xato bo'lsa to'xtaydi.
 - Kalit muddati internet vaqti bilan tekshiriladi; kompyuter vaqtini orqaga surish foyda bermaydi. Internet bo'lmasa, oxirgi ko'rilgan sana ishlatiladi.
-- Admin kaliti `tools/lms_license_admin.py` da. Maxfiy kalit `~/.lms-fstu/license_private.pem` faylida; uni hech kimga berma. Kalitlar cheklanmagan: admin istagancha chiqara oladi, eski kalitlar ham ishlayveradi.
+- **Maxfiy kalit (SECRET_KEY):** 32 baytli tasodifiy kalit (hex yoki base64). Skill uni shu tartibda oladi: `LMS_SECRET_KEY` muhit o'zgaruvchisi → `~/.lms-fstu/secret.key` fayli → `scripts/lms_license.py` ichidagi `DEFAULT_SECRET_KEY_HEX`. Generator (`tools/generate_key.py`, `tools/lms_license_admin.py`) ham xuddi shu joylardan oladi. Kalitni hech kimga bermang, chatga yozmang va gitga qo'shmang. Almashtirsangiz, skill, generator va admin panelda (`LMS_SECRET_KEY`) bir xil bo'lsin.
+- Eski `LMS1.` va hex `LMS2.` (Ed25519) kalitlar endi qabul qilinmaydi: admin yangi AES kalitini berishi kerak. Kalitlar cheklanmagan: admin istagancha chiqara oladi.
 
 ## Qadamlar
 1. CDP ochiqligini tekshir: `http://127.0.0.1:9222/json/version`.
@@ -70,9 +78,11 @@ Claude Code, Codex, Antigravity va Freebuff kabi agentlarda ishlaydi.
 - `scripts/lms_env.py` — `.env`, profil va port sozlamalarini topadi.
 - `scripts/lms_open.py` — Chrome oynasini ochadi va `.env` dagi login bilan kiradi.
 - `scripts/lms_read.py` — ochiq Chrome orqali hujjatlarni o'qib chiqadi.
-- `scripts/lms_license.py` — obuna kalitini va muddatni tekshiradi.
+- `scripts/lms_license.py` — obuna kalitini (AES-256-GCM) va muddatni oflayn tekshiradi.
+- `scripts/verify_key.py` — token tekshiruvi: toza JSON natija (`valid`, `u`, `n`, `exp` yoki `reason`).
 - `scripts/lms_setup.py` — birinchi sozlash: `.env` ni Notepad da to'ldirish va kalitni tekshirish.
-- `tools/lms_license_admin.py` — admin uchun: kalit yaratish va chiqarish.
+- `tools/generate_key.py` — admin uchun: kalit generatori (login, ism, kunlar).
+- `tools/lms_license_admin.py` — admin uchun: kalit chiqarish va maxfiy kalit fayli.
 - `install.bat` / `install.sh` — bitta buyruq bilan o'rnatish (Python, kutubxonalar, Chromium, `.env` sozlash).
 - `requirements.txt` — kerakli kutubxonalar.
 - `.env.example` — `.env` fayli uchun namuna.
