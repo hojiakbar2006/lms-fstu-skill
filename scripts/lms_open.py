@@ -37,17 +37,35 @@ def is_login_page(page) -> bool:
         return False
 
 
+def type_slowly(page, selector: str, text: str, delay_ms: int = 120) -> None:
+    """Matnni harfma-harf, kichik tanaffus bilan yozadi."""
+    page.click(selector)
+    page.type(selector, text, delay=delay_ms)
+
+
 def ensure_login(page, login: str, parol: str) -> None:
     if not is_login_page(page):
         print("LOGIN OK (sessiya faol):", page.url, flush=True)
         return
-    page.fill("#username", login)
-    page.fill("#password", parol)
+    # Forma to'liq yuklanishini kutamiz.
+    try:
+        page.wait_for_selector("#username", state="visible", timeout=15000)
+        page.wait_for_selector("#password", state="visible", timeout=15000)
+    except Exception:
+        pass
+    time.sleep(1)
+    # Login va parolni harfma-harf yozamiz: sahifa erta yuborilmasin.
+    type_slowly(page, "#username", login)
+    time.sleep(0.6)
+    type_slowly(page, "#password", parol)
+    time.sleep(1)
     page.click("#loginbtn")
     try:
         page.wait_for_url(lambda url: "/login/index.php" not in url, timeout=30000)
     except Exception:
         pass
+    # Xato xabari chiqishi uchun biroz kutamiz.
+    time.sleep(1.5)
     if is_login_page(page):
         msg = "login formasi yana chiqdi"
         err = page.locator(".alert-danger, #loginerrormessage")

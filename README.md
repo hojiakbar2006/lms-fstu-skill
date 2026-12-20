@@ -91,7 +91,7 @@ python scripts/lms_open.py
 python scripts/lms_read.py 16171 20432 18755
 ```
 
-- `lms_open.py` logida `LOGIN OK` chiqsa, login muvaffaqiyatli.
+- `lms_open.py` logida `LOGIN OK` chiqsa, login muvaffaqiyatli. Login va parol harfma-harf (sekin) yoziladi, shuning uchun login 5–15 soniya oladi.
 - `lms_read.py` logida `DONE doc <id>` chiqsa, hujjat tugagan.
 - CDP portini o'zgartirish: `LMS_CDP_PORT` yoki `--port`.
 - Chrome profili joyi: `LMS_PROFILE_DIR`, standart `~/.lms-fstu/.chrome-profile`.
