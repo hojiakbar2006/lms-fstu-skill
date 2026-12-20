@@ -40,6 +40,11 @@ def is_login_page(page) -> bool:
 def type_slowly(page, selector: str, text: str, delay_ms: int = 120) -> None:
     """Matnni harfma-harf, kichik tanaffus bilan yozadi."""
     page.click(selector)
+    # Maydonda oldin yozilgan narsa bo'lsa, hammasini tozalaymiz.
+    page.fill(selector, "")
+    page.press(selector, "Control+A")
+    page.press(selector, "Backspace")
+    time.sleep(0.3)
     page.type(selector, text, delay=delay_ms)
 
 
